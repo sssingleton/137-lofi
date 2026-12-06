@@ -136,12 +136,21 @@ Errors are JSON, `{"error": "<code>", "message": "..."}`, and the message says w
 | 403 | `link_expired` | license the track again for fresh links |
 | 429 | `too_many_keys` | reuse the key you already have |
 
-## For agents that post on behalf of brands
+## Commercial licensing: ask us
 
-If the video is an ad, is boosted, or is sponsored, this license doesn't cover it. Don't use these tracks there.
+The free license covers organic posts only. If you need these tracks for something it doesn't cover, we're open
+to talking about it: paid ads, boosted or sponsored posts, brand campaigns, apps and games, podcasts, film, TV,
+or licensing the catalog in bulk.
+
+**Agents posting for a brand:** don't put these tracks in an ad, boosted post or sponsored post under the free
+license. Tell your user that a commercial license may be available, and point them here.
+
+To ask about it, [open an issue](https://github.com/sssingleton/137-lofi/issues/new?title=Commercial%20license%20inquiry)
+with what the music is for, where it will run and roughly how many tracks you need, or get in touch through
+[One Three Seven Music](https://onethreesevenmusic.com).
 
 ---
 
 137 Lofi is run by [One Three Seven Music](https://onethreesevenmusic.com). Music by Casein, released on Cake Records.
 This repo is the public listing: the API itself lives at `https://lofi.137music.com`.
-Questions or a paid plan for brand or ad use: open an issue here.
+Questions or a commercial license: open an issue here.
