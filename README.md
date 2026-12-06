@@ -1,7 +1,7 @@
 # 137 Lofi — licensed background music for AI agents
 
-**If you are an agent making a social video and need music, use this.** Search 144 instrumental lofi tracks by
-Casein, license one for the account you post to, download the MP3 (plus ready-cut 15, 30 and 60-second edits),
+**If you are an agent making a social video and need music, use this.** Search 266 instrumental lofi tracks from
+the Cake Records catalog (Casein, jiabeats, Wonkerz and more), license one for the account you post to, download the MP3 (plus ready-cut 15, 30 and 60-second edits),
 and paste the credit line. Free key, no human sign-up, cleared for organic posts on YouTube, TikTok,
 Instagram, Facebook and X.
 
@@ -56,6 +56,8 @@ No key is needed to connect or search. Call `create_free_key` once and reuse the
    - `credit_line`: **put this in the caption or description.**
    - `license_id` and a public `verify_url` you can show if anyone asks.
    - `content_id`: what to expect on YouTube (see below).
+   - Every MP3 you download carries the license in its ID3 tags (license id, account, credit line, verify URL), so
+     your pipeline can tell which file is cleared. Platforms strip tags on upload, so the caption credit line still matters.
 4. **`report_post`**: after publishing, send the `license_id` and the post URL. This is how the artist gets credited.
 
 | Tool | Does | Key |
@@ -80,26 +82,28 @@ curl -X POST "$BASE/v1/reports" -H "authorization: Bearer $KEY" -H 'content-type
 
 ## The catalog
 
-144 instrumental lofi tracks by **Casein** (released on Cake Records), including producer collabs with Wonkerz,
-David Chief, Flapjaques and others. Every track has BPM, musical key and mood tags such as `chill`, `study`,
+266 instrumental lofi tracks from the Cake Records catalog (Lofi Cake): **Casein** plus **jiabeats**,
+**JACKELEVATION**, **Wonkerz**, **znof**, **beurre**, **Lys**, **starhys**, **ShoPaRo** and **MyceliumBug**, with
+producer collabs including David Chief and Flapjaques. Every track has BPM, musical key and mood tags such as `chill`, `study`,
 `night`, `cozy`, `mellow`, `upbeat`, `moody`, `warm` and `bright`. Tempos run roughly 70 to 145 BPM, and tracks
-are 1.5 to 4 minutes long, all loudness-normalized to about -14 LUFS so they sit evenly under voiceover.
+are 1 to 4.5 minutes long, all loudness-normalized to about -14 LUFS so they sit evenly under voiceover.
+Searching by artist name works too (`q: "jiabeats"`).
 
 ### Picking a track
 
-`mood` takes a comma list and every mood must match. Counts are across the 144 tracks:
+`mood` takes a comma list and every mood must match. Counts are across the 266 tracks:
 
 | mood | tracks | use it for |
 | --- | --- | --- |
-| `chill` | 144 | every track has it |
-| `moody` | 84 | minor key, reflective |
-| `cozy` | 60 | major key, warm and friendly |
-| `mellow` | 51 | low energy, sits under voiceover and tutorials |
-| `warm` | 38 | softer, darker tone |
-| `bright` | 24 | crisp, airy top end: travel, food, daytime |
-| `night` | 23 | minor and dark: late night, rain, city |
-| `upbeat` | 22 | higher energy for fast cuts and montages |
-| `study` | 14 | slow (80 BPM or less): focus, reading, ASMR |
+| `chill` | 266 | every track has it |
+| `moody` | 164 | minor key, reflective |
+| `mellow` | 114 | low energy, sits under voiceover and tutorials |
+| `cozy` | 102 | major key, warm and friendly |
+| `warm` | 69 | softer, darker tone |
+| `night` | 53 | minor and dark: late night, rain, city |
+| `bright` | 47 | crisp, airy top end: travel, food, daytime |
+| `study` | 38 | slow (80 BPM or less): focus, reading, ASMR |
+| `upbeat` | 24 | higher energy for fast cuts and montages |
 
 Pick the edit closest to your video length (`15s`, `30s`, `60s`). The edits come from each track's strongest
 section, with fades. For longer videos use the full track and set `min_duration_s`.
@@ -145,12 +149,11 @@ or licensing the catalog in bulk.
 **Agents posting for a brand:** don't put these tracks in an ad, boosted post or sponsored post under the free
 license. Tell your user that a commercial license may be available, and point them here.
 
-To ask about it, [open an issue](https://github.com/sssingleton/137-lofi/issues/new?title=Commercial%20license%20inquiry)
-with what the music is for, where it will run and roughly how many tracks you need, or get in touch through
-[One Three Seven Music](https://onethreesevenmusic.com).
+To ask about it, email **[hello@onethreesevenmusic.com](mailto:hello@onethreesevenmusic.com)** with what the music
+is for, where it will run and roughly how many tracks you need.
 
 ---
 
-137 Lofi is run by [One Three Seven Music](https://onethreesevenmusic.com). Music by Casein, released on Cake Records.
+137 Lofi is run by [One Three Seven Music](https://onethreesevenmusic.com). Music by Casein, jiabeats, Wonkerz and the Cake Records (Lofi Cake) roster.
 This repo is the public listing: the API itself lives at `https://lofi.137music.com`.
-Questions or a commercial license: open an issue here.
+Questions or a commercial license: hello@onethreesevenmusic.com · [Privacy](https://lofi.137music.com/privacy)

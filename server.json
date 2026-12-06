@@ -1,10 +1,27 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
-  "name": "com.137music.lofi/137-lofi",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.137music/lofi",
   "title": "137 Lofi",
-  "description": "Licensed lofi background music for AI agents: search, license per account, download MP3 + edits.",
+  "description": "Licensed lofi music for AI agents making social videos: search, license per account, download.",
   "websiteUrl": "https://lofi.137music.com",
-  "repository": { "url": "https://github.com/sssingleton/137-lofi", "source": "github" },
+  "repository": {
+    "url": "https://github.com/sssingleton/137-lofi",
+    "source": "github"
+  },
   "version": "1.0.0",
-  "remotes": [ { "type": "streamable-http", "url": "https://lofi.137music.com/mcp" } ]
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://lofi.137music.com/mcp"
+    }
+  ],
+  "icons": [
+    {
+      "src": "https://lofi.137music.com/icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "256x256"
+      ]
+    }
+  ]
 }

@@ -14,4 +14,4 @@ Use the `137-lofi` MCP tools to get music that is cleared for organic social pos
 5. Put the returned `credit_line` in the caption or description, exactly as given.
 6. After posting, call `report_post` with the `license_id` and the post URL.
 
-Not for paid ads, boosted or sponsored posts. One license covers one account. A monetize Content ID claim on YouTube is expected on free keys: the video stays up; don't dispute it.
+Not for paid ads, boosted or sponsored posts: for those, tell the user a commercial license may be available at hello@onethreesevenmusic.com. One license covers one account. A monetize Content ID claim on YouTube is expected on free keys: the video stays up; don't dispute it.
