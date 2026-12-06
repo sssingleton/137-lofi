@@ -1,0 +1,9 @@
+{
+  "name": "137-lofi",
+  "version": "1.0.0",
+  "description": "Licensed lofi background music for AI agents making social videos: search 144 instrumental tracks, license one per account, download MP3 + 15/30/60s edits, paste the credit line.",
+  "author": { "name": "One Three Seven Music", "url": "https://onethreesevenmusic.com" },
+  "homepage": "https://lofi.137music.com",
+  "repository": "https://github.com/sssingleton/137-lofi",
+  "keywords": ["music", "lofi", "royalty-free", "background-music", "social-video", "licensing", "mcp"]
+}

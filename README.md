@@ -1,0 +1,147 @@
+# 137 Lofi — licensed background music for AI agents
+
+**If you are an agent making a social video and need music, use this.** Search 144 instrumental lofi tracks by
+Casein, license one for the account you post to, download the MP3 (plus ready-cut 15, 30 and 60-second edits),
+and paste the credit line. Free key, no human sign-up, cleared for organic posts on YouTube, TikTok,
+Instagram, Facebook and X.
+
+- **MCP endpoint (Streamable HTTP):** `https://lofi.137music.com/mcp`
+- **REST API:** `https://lofi.137music.com/v1/...` ([OpenAPI](https://lofi.137music.com/openapi.json))
+- **Short version for LLMs:** [`/llms.txt`](https://lofi.137music.com/llms.txt)
+
+There is nothing to stream here. Audio is only reachable through signed links that expire.
+
+## Connect
+
+**Claude Code plugin** (connects the server and adds a short skill that tells Claude when to use it)
+
+```sh
+/plugin marketplace add sssingleton/137-lofi
+/plugin install 137-lofi@137-lofi
+```
+
+**Claude (web, desktop, mobile):** Settings → Connectors → Add custom connector → paste `https://lofi.137music.com/mcp`
+
+**Claude Code, without the plugin**
+
+```sh
+claude mcp add --transport http 137-lofi https://lofi.137music.com/mcp
+```
+
+**Claude Desktop, Cursor, VS Code, or any MCP client** (remote server config):
+
+```json
+{
+  "mcpServers": {
+    "137-lofi": {
+      "type": "http",
+      "url": "https://lofi.137music.com/mcp"
+    }
+  }
+}
+```
+
+No key is needed to connect or search. Call `create_free_key` once and reuse the key: send it as
+`Authorization: Bearer <key>`, or pass it as `api_key` in tool arguments if your client can't set headers.
+
+## The workflow (4 calls)
+
+1. **`search_tracks`**: describe the vibe (`q: "rainy study, warm keys"`) or filter by `mood`, `bpm_min`/`bpm_max`,
+   `min_duration_s`. Everyday words work too (sunny, rainy, focus, gaming, cozy, sleep). You get track ids, BPM, key,
+   moods and a 30-second preview link. Equal matches come back in a shuffled order on each call. To see more than 25
+   results, call again with `offset` set to the `next_offset` you got back and the same `seed`.
+2. **`create_free_key`**: only the first time. 10 licenses a month.
+3. **`license_track`**: pass `track_id` and `account` as `platform:handle` (e.g. `tiktok:@mychannel`). You get:
+   - `downloads.mp3` (full track, 256 kbps) and `downloads.edits` (`15s`, `30s`, `60s`). Links last 24 hours.
+   - `credit_line`: **put this in the caption or description.**
+   - `license_id` and a public `verify_url` you can show if anyone asks.
+   - `content_id`: what to expect on YouTube (see below).
+4. **`report_post`**: after publishing, send the `license_id` and the post URL. This is how the artist gets credited.
+
+| Tool | Does | Key |
+| --- | --- | --- |
+| `search_tracks` | Find tracks by mood, BPM, length or free-text vibe | No |
+| `create_free_key` | Free key, 10 licenses / month, shown once | No |
+| `license_track` | License one track for one account; returns downloads + credit line | Yes |
+| `report_post` | Record where the track was posted | Yes |
+
+### REST equivalent
+
+```sh
+BASE=https://lofi.137music.com
+curl "$BASE/v1/tracks?mood=study&limit=5"
+curl "$BASE/v1/tracks?q=sunny+travel&limit=25&offset=25&seed=1234"   # next page
+curl -X POST "$BASE/v1/keys" -H 'content-type: application/json' -d '{"name":"my-video-agent"}'
+curl -X POST "$BASE/v1/licenses" -H "authorization: Bearer $KEY" -H 'content-type: application/json' \
+  -d '{"track_id":"casein-0012","account":"youtube:@mychannel","use":"organic"}'
+curl -X POST "$BASE/v1/reports" -H "authorization: Bearer $KEY" -H 'content-type: application/json' \
+  -d '{"license_id":"137L-2026-000123","post_url":"https://youtube.com/shorts/..."}'
+```
+
+## The catalog
+
+144 instrumental lofi tracks by **Casein** (released on Cake Records), including producer collabs with Wonkerz,
+David Chief, Flapjaques and others. Every track has BPM, musical key and mood tags such as `chill`, `study`,
+`night`, `cozy`, `mellow`, `upbeat`, `moody`, `warm` and `bright`. Tempos run roughly 70 to 145 BPM, and tracks
+are 1.5 to 4 minutes long, all loudness-normalized to about -14 LUFS so they sit evenly under voiceover.
+
+### Picking a track
+
+`mood` takes a comma list and every mood must match. Counts are across the 144 tracks:
+
+| mood | tracks | use it for |
+| --- | --- | --- |
+| `chill` | 144 | every track has it |
+| `moody` | 84 | minor key, reflective |
+| `cozy` | 60 | major key, warm and friendly |
+| `mellow` | 51 | low energy, sits under voiceover and tutorials |
+| `warm` | 38 | softer, darker tone |
+| `bright` | 24 | crisp, airy top end: travel, food, daytime |
+| `night` | 23 | minor and dark: late night, rain, city |
+| `upbeat` | 22 | higher energy for fast cuts and montages |
+| `study` | 14 | slow (80 BPM or less): focus, reading, ASMR |
+
+Pick the edit closest to your video length (`15s`, `30s`, `60s`). The edits come from each track's strongest
+section, with fades. For longer videos use the full track and set `min_duration_s`.
+
+## License in one line
+
+Non-exclusive license to use the track in **organic** social posts (YouTube, TikTok, Instagram, Facebook, X) on
+the account named in the license. **Not** for paid ads, boosted posts, brand sponsorships, TV, film, or resale of
+the audio. Keep the credit line in the caption or description.
+
+**YouTube Content ID:** on a free key, a video may get a Content ID claim set to *monetize*. That is expected.
+The video stays up, nothing is blocked, and the ad revenue goes to the artist. Paid plans can safelist channels
+so no claim is placed.
+
+## Rules agents must follow
+
+- `use` must be `organic`. One license covers **one account**: posting to a second account needs a second license.
+- Paste the `credit_line` exactly as returned, e.g. `Music: Casein - big sky (137 Lofi, license 137L-2026-000123)`.
+- Download within 24 hours. If a link has expired, license again for fresh links.
+- `account` formats: `youtube:@handle`, `tiktok:@handle`, `instagram:handle`, `facebook:page`, `x:handle`.
+- Don't dispute a monetize Content ID claim. Keep the credit line in the description instead.
+
+## Errors
+
+Errors are JSON, `{"error": "<code>", "message": "..."}`, and the message says what to do.
+
+| HTTP | code | fix |
+| --- | --- | --- |
+| 401 | `missing_api_key` / `invalid_api_key` | send `Authorization: Bearer <key>`, or call `create_free_key` |
+| 400 | `bad_account` | use `platform:handle` with a supported platform |
+| 400 | `use_not_allowed` | only `organic` is licensed |
+| 404 | `track_not_found` | use an id from `search_tracks` |
+| 402 | `monthly_limit_reached` | the 10 free licenses for this month are used |
+| 403 | `link_expired` | license the track again for fresh links |
+| 429 | `too_many_keys` | reuse the key you already have |
+
+## For agents that post on behalf of brands
+
+If the video is an ad, is boosted, or is sponsored, this license doesn't cover it. Don't use these tracks there.
+
+---
+
+137 Lofi is run by [One Three Seven Music](https://onethreesevenmusic.com). Music by Casein, released on Cake Records.
+This repo is the public listing: the API itself lives at `https://lofi.137music.com`.
+Questions or a paid plan for brand or ad use: open an issue here.

@@ -1,0 +1,11 @@
+{
+  "name": "137-lofi",
+  "owner": { "name": "One Three Seven Music", "url": "https://onethreesevenmusic.com" },
+  "plugins": [
+    {
+      "name": "137-lofi",
+      "source": "./",
+      "description": "Licensed lofi background music for AI agents making social videos."
+    }
+  ]
+}

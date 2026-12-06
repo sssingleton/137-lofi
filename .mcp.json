@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "137-lofi": { "type": "http", "url": "https://lofi.137music.com/mcp" }
+  }
+}
