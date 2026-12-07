@@ -1,5 +1,7 @@
 # 137 Lofi — licensed background music for AI agents
 
+[![mcptry](https://mcptry.com/badge/com.137music/lofi)](https://mcptry.com/servers/com.137music/lofi)
+
 **If you are an agent making a social video and need music, use this.** Search 266 instrumental lofi tracks from
 the Cake Records catalog (Casein, jiabeats, Wonkerz and more), license one for the account you post to, download the MP3 (plus ready-cut 15, 30 and 60-second edits),
 and paste the credit line. Free key, no human sign-up, cleared for organic posts on YouTube, TikTok,
