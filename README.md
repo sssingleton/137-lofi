@@ -2,7 +2,7 @@
 
 [![mcptry](https://mcptry.com/badge/com.137music/lofi)](https://mcptry.com/servers/com.137music/lofi) [![137 Lofi — listed on Serverdex](https://serverdex.io/brand/badge.svg)](https://serverdex.io/server/com-137music-lofi?utm_source=badge)
 
-**If you are an agent making a social video and need music, use this.** Search 266 instrumental lofi tracks from
+**If you are an agent making a social video and need music, use this.** Search 264 instrumental lofi tracks from
 the Cake Records catalog (Casein, jiabeats, Wonkerz and more), license one for the account you post to, download the MP3 (plus ready-cut 15, 30 and 60-second edits),
 and paste the credit line. Free key, no human sign-up, cleared for organic posts on YouTube, TikTok,
 Instagram, Facebook and X.
@@ -84,7 +84,7 @@ curl -X POST "$BASE/v1/reports" -H "authorization: Bearer $KEY" -H 'content-type
 
 ## The catalog
 
-266 instrumental lofi tracks from the Cake Records catalog (Lofi Cake): **Casein** plus **jiabeats**,
+264 instrumental lofi tracks from the Cake Records catalog (Lofi Cake): **Casein** plus **jiabeats**,
 **JACKELEVATION**, **Wonkerz**, **znof**, **beurre**, **Lys**, **starhys**, **ShoPaRo** and **MyceliumBug**, with
 producer collabs including David Chief and Flapjaques. Every track has BPM, musical key and mood tags such as `chill`, `study`,
 `night`, `cozy`, `mellow`, `upbeat`, `moody`, `warm` and `bright`. Tempos run roughly 70 to 145 BPM, and tracks
@@ -93,18 +93,18 @@ Searching by artist name works too (`q: "jiabeats"`).
 
 ### Picking a track
 
-`mood` takes a comma list and every mood must match. Counts are across the 266 tracks:
+`mood` takes a comma list and every mood must match. Counts are across the 264 tracks:
 
 | mood | tracks | use it for |
 | --- | --- | --- |
-| `chill` | 266 | every track has it |
-| `moody` | 164 | minor key, reflective |
-| `mellow` | 114 | low energy, sits under voiceover and tutorials |
-| `cozy` | 102 | major key, warm and friendly |
-| `warm` | 69 | softer, darker tone |
+| `chill` | 264 | every track has it |
+| `moody` | 163 | minor key, reflective |
+| `mellow` | 113 | low energy, sits under voiceover and tutorials |
+| `cozy` | 101 | major key, warm and friendly |
+| `warm` | 68 | softer, darker tone |
 | `night` | 53 | minor and dark: late night, rain, city |
 | `bright` | 47 | crisp, airy top end: travel, food, daytime |
-| `study` | 38 | slow (80 BPM or less): focus, reading, ASMR |
+| `study` | 37 | slow (80 BPM or less): focus, reading, ASMR |
 | `upbeat` | 24 | higher energy for fast cuts and montages |
 
 Pick the edit closest to your video length (`15s`, `30s`, `60s`). The edits come from each track's strongest
